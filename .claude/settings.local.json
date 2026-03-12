@@ -8,7 +8,9 @@
       "Bash(xcodebuild -project Clear.xcodeproj -scheme Clear -destination 'platform=iOS Simulator,id=7331B9C0-05A6-4ABF-A1B3-F1BBDA47B7AD' -configuration Debug build 2>&1 | grep -E \"error:|warning:|BUILD SUCCEEDED|BUILD FAILED\")",
       "Bash(xcodebuild -project /Users/nelson/Desktop/clear-app/Clear.xcodeproj -scheme Clear -destination 'platform=iOS Simulator,id=7331B9C0-05A6-4ABF-A1B3-F1BBDA47B7AD' -configuration Debug build 2>&1 | grep -E \"error:|BUILD SUCCEEDED|BUILD FAILED\")",
       "Bash(ls *.xcodeproj *.xcworkspace)",
-      "Bash(xcodebuild -project Clear.xcodeproj -scheme Clear -destination 'platform=iOS Simulator,id=A6C65ED0-DE7D-45CA-B74A-43CF0103F2B6' -configuration Debug build)"
+      "Bash(xcodebuild -project Clear.xcodeproj -scheme Clear -destination 'platform=iOS Simulator,id=A6C65ED0-DE7D-45CA-B74A-43CF0103F2B6' -configuration Debug build)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ]
   }
 }

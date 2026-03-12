@@ -31,6 +31,41 @@ struct HistoryView: View {
                 .padding(.top, 20)
                 .padding(.bottom, 24)
 
+                // MARK: Summary Card
+                HStack(spacing: 0) {
+                    VStack(spacing: 4) {
+                        Text("\(store.sessions.count)")
+                            .font(.system(size: 28, weight: .bold))
+                            .foregroundColor(.textPrimary)
+                        Text("Total Sessions")
+                            .font(.system(size: 13, weight: .regular))
+                            .foregroundColor(.textSecondary)
+                    }
+                    .frame(maxWidth: .infinity)
+
+                    Rectangle()
+                        .fill(Color.appBorder)
+                        .frame(width: 1, height: 48)
+
+                    VStack(spacing: 4) {
+                        Text("\(store.sessions.reduce(0) { $0 + $1.duration })")
+                            .font(.system(size: 28, weight: .bold))
+                            .foregroundColor(.textPrimary)
+                        Text("Total Time (min)")
+                            .font(.system(size: 13, weight: .regular))
+                            .foregroundColor(.textSecondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .padding(.vertical, 20)
+                .padding(.horizontal, 24)
+                .overlay(
+                    Rectangle()
+                        .fill(Color.appBorder)
+                        .frame(height: 1),
+                    alignment: .bottom
+                )
+
                 // MARK: Content
                 if store.sessions.isEmpty {
                     Spacer()

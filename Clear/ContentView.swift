@@ -41,12 +41,12 @@ struct ContentView: View {
                     }
                     .padding(.top, 24)
 
-                    Spacer().frame(height: 40)
+                    Spacer()
 
                     TimerDial(progress: 0, timeString: dialTimeString, taskName: "", diameter: 280)
                         .frame(width: 280, height: 280)
 
-                    Spacer().frame(height: 24)
+                    Spacer().frame(height: 32)
 
                     HStack(spacing: 12) {
                         Spacer()

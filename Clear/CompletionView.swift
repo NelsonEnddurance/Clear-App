@@ -26,6 +26,7 @@ struct CompletionView: View {
                 .padding(.top, 20)
 
                 Spacer()
+                    .frame(maxHeight: .infinity)
 
                 // MARK: Timer Dial with checkmark overlay
                 ZStack {
@@ -42,6 +43,7 @@ struct CompletionView: View {
                 }
 
                 Spacer()
+                    .frame(maxHeight: .infinity)
 
                 // MARK: Actions
                 VStack(spacing: 16) {

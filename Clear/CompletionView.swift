@@ -12,17 +12,12 @@ struct CompletionView: View {
 
             VStack(spacing: 0) {
 
-                // MARK: Header — matches ActiveView header height exactly
+                // MARK: Header — single line, matches ActiveView header height exactly
                 HStack {
                     Spacer()
-                    VStack(spacing: 2) {
-                        Text("\(session.task) cleared")
-                            .font(.system(size: 17, weight: .medium))
-                            .foregroundColor(.textPrimary)
-                        Text("Great work")
-                            .font(.system(size: 13, weight: .regular))
-                            .foregroundColor(.textSecondary)
-                    }
+                    Text("\(session.task) cleared")
+                        .font(.system(size: 17, weight: .medium))
+                        .foregroundColor(.textPrimary)
                     Spacer()
                 }
                 .padding(.horizontal, 24)

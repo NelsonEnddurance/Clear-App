@@ -14,13 +14,14 @@ struct CompletionView: View {
 
                 // MARK: Title section (mirrors header weight of other screens)
                 VStack(spacing: 8) {
-                    Text("Session Complete")
+                    Text("\(session.task) cleared")
                         .font(.system(size: 34, weight: .bold))
                         .foregroundColor(.textPrimary)
 
                     Text("Great work")
-                        .font(.system(size: 15, weight: .regular))
+                        .font(.system(size: 17, weight: .regular))
                         .foregroundColor(.textSecondary)
+                        .padding(.top, 4)
                 }
                 .padding(.top, 20)
 
@@ -30,7 +31,7 @@ struct CompletionView: View {
                 HStack {
                     Spacer()
                     ZStack {
-                        TimerDial(progress: 0, timeString: "", taskName: "")
+                        TimerDial(progress: 1, timeString: "", taskName: "")
 
                         Image(systemName: "checkmark")
                             .font(.system(size: 44, weight: .medium))
@@ -45,11 +46,6 @@ struct CompletionView: View {
                 }
 
                 Spacer()
-
-                // MARK: Summary Card
-                SummaryCard(task: session.task, duration: session.duration)
-                    .padding(.horizontal, 24)
-                    .padding(.bottom, 8)
 
                 // MARK: Actions
                 VStack(spacing: 16) {
@@ -72,37 +68,5 @@ struct CompletionView: View {
         .onAppear {
             checkmarkVisible = true
         }
-    }
-}
-
-// MARK: - Summary Card
-
-struct SummaryCard: View {
-    let task: String
-    let duration: Int
-
-    var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(task)
-                    .font(.system(size: 15, weight: .regular))
-                    .foregroundColor(.textPrimary)
-
-                Text("Completed")
-                    .font(.system(size: 13, weight: .regular))
-                    .foregroundColor(.textSecondary)
-            }
-
-            Spacer()
-
-            Text("\(duration)m")
-                .font(.system(size: 15, weight: .regular))
-                .foregroundColor(.appAccent)
-        }
-        .padding(.horizontal, 20)
-        .frame(maxWidth: .infinity)
-        .frame(height: 100)
-        .background(Color.appSurface)
-        .cornerRadius(16)
     }
 }

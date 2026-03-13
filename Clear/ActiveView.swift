@@ -19,7 +19,7 @@ struct ActiveView: View {
         self.task     = task
         self.duration = duration
         self._path    = path
-        self._timeRemaining = State(initialValue: duration * 60)
+        self._timeRemaining = State(initialValue: 5)
     }
 
     private var totalSeconds: Int { duration * 60 }

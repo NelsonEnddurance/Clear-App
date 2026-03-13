@@ -48,10 +48,17 @@ struct HistoryView: View {
                         .frame(width: 1, height: 48)
 
                     VStack(spacing: 4) {
-                        Text("\(store.sessions.reduce(0) { $0 + $1.duration })")
+                        Text({
+                            let total = store.sessions.reduce(0) { $0 + $1.duration }
+                            let h = total / 60
+                            let m = total % 60
+                            if h > 0 && m > 0 { return "\(h)h \(m)m" }
+                            if h > 0 { return "\(h)h" }
+                            return "\(m)m"
+                        }())
                             .font(.system(size: 28, weight: .bold))
                             .foregroundColor(.textPrimary)
-                        Text("Total Time (min)")
+                        Text("Total Time")
                             .font(.system(size: 13, weight: .regular))
                             .foregroundColor(.textSecondary)
                     }

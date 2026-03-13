@@ -28,21 +28,17 @@ struct CompletionView: View {
                 Spacer()
 
                 // MARK: Timer Dial with checkmark overlay
-                HStack {
-                    Spacer()
-                    ZStack {
-                        TimerDial(progress: 1, timeString: "", taskName: "")
+                ZStack {
+                    TimerDial(progress: 1, timeString: "", taskName: "")
 
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 44, weight: .medium))
-                            .foregroundColor(.textPrimary)
-                            .scaleEffect(checkmarkVisible ? 1 : 0)
-                            .animation(
-                                .spring(response: 0.45, dampingFraction: 0.6),
-                                value: checkmarkVisible
-                            )
-                    }
-                    Spacer()
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 44, weight: .medium))
+                        .foregroundColor(.textPrimary)
+                        .scaleEffect(checkmarkVisible ? 1 : 0)
+                        .animation(
+                            .spring(response: 0.45, dampingFraction: 0.6),
+                            value: checkmarkVisible
+                        )
                 }
 
                 Spacer()
